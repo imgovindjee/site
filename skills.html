@@ -1,316 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-    <meta name="description"
-        content="Explore Shree Govind Jee's passion, apps, education, work experiences, skills, and more on his official website. Discover code samples and achievements in tech." />
-    <meta name="copyright" content="Shree Govind Jee" />
-    <meta name="keywords"
-        content="Govind Jee,Govind,Shree Govind Jee,Shree Govind Jee,Govind Jee,Govind,java,python,android java,android,react native,flutter,ios,swift,kotlin" />
-    <meta name="DC.title" content="Shree Govind Jee" />
-    <meta name="title" content="Shree Govind Jee" />
-    <meta name="robots" content="index,follow">
-    <meta name="author" content="Shree Govind Jee" />
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://imgovindjee.github.io/site/">
-    <meta property="og:title" content="Shree Govind Jee">
-    <meta property="og:description"
-        content="Explore Shree Govind Jee's passion, apps, education, work experiences, skills, and more on his official website. Discover code samples and achievements in tech.">
-    <meta property="og:image" content="assets/images/profile/tab_icon.png">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://imgovindjee.github.io/site/">
-    <meta property="twitter:title" content="Shree Govind Jee">
-    <meta property="twitter:description"
-        content="Explore Shree Govind Jee's passion, apps, education, work experiences, skills, and more on his official website. Discover code samples and achievements in tech.">
-    <meta property="twitter:image" content="assets/images/profile/tab_icon.png">
-
-
-
-    <!-- CDN's -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-        crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
-        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-        crossorigin="anonymous"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
-
-
-
-    <!-- SCRIPT -->
-    <script type="text/javascript" src="script/myScript.js"></script>
-    <script type="text/javascript" src="script/popup.js"></script>
-    <script type="text/javascript" src="script/jsonData/app.js"></script>
-    <script type="text/javascript" src="script/jsonData/github_repos.js"></script>
-    <script type="text/javascript" src="script/jsonData/work.js"></script>
-    <script type="text/javascript" src="script/jsonData/skills.js"></script>
-    <script type="text/javascript" src="script/jsonData/education_certificate.js"></script>
-    <script type="text/javascript" src="script/jsonData/highlight.js"></script>
-    <script type="text/javascript" src="script/jsonData/socialID.js"></script>
-    <script type="text/javascript" src="script/script2/common.js"></script>
-    <script type="text/javascript" src="script/script2/search.js"></script>
-    <script type="text/javascript" src="script/script2/skills.js"></script>
-
-    <!-- <script type="text/javascript">
-        $(document).ready(() => {
-            initNav()
-            let status = (getDarkModeStatus() === "ON" ? true : false)
-            document.getElementById("darkModeSwitch").src = status ? "assets/images/nav/on.png" : "assets/images/nav/off.png"
-            darkMode(status)
-            setSkills()
-            setTimeout(() => {
-                bs4pop.notice('Tap or Click on skill to view its details', {
-                    type: status ? 'dark' : 'primary',
-                    position: 'bottomright',
-                    appendType: 'append',
-                    closeBtn: 'true',
-                    className: ''
-                })
-            }, 2000)
-            setTimeout(() => {
-                bs4pop.notice('Got any feedback & suggestions? <a href="feedback.html">Click Here</a>', {
-                    type: 'info',
-                    position: 'bottomright',
-                    appendType: 'append',
-                    closeBtn: 'true',
-                    className: '',
-                    autoClose: '10000'
-                })
-            }, 20000)
-            setKeyListener()
-            cleanUpBeforeClosingSearch()
-            fillHelpInfo()
-        })
-
-        const getParamsIfAny = () => {
-            let listName = location.search.slice(1)
-            let paramValue = ""
-            if (listName.trim() != "") {
-                try {
-                    paramValue = listName.trim()
-                    history.replaceState({}, null, 'skills.html')
-                } catch (e) {
-                    history.replaceState({}, null, 'skills.html')
-                }
-            }
-            return paramValue
-        }
-
-
-        let skillsDetailsDisplayPropertyArray = null
-        function setSkills() {
-            let colorsArray = ["#00c853", "#ffd600", "#00b0ff", "#ff9800", "#00E5FF", "#7E57C2", "#D4E157", "#EC407A", "#F44336", "#BCAAA4", "#EA80FC"].sort(() => .5 - Math.random())
-            let colorIndex = 0
-            let paramValue = getParamsIfAny()
-            let gotParam = false
-            skillsDetailsDisplayPropertyArray = new Array(skills.length).fill(false)
-            let skillsHTML = ""
-            skills.forEach((item, index) => {
-                let unique_key = generateSkillKey(item.title)
-                if (colorIndex == 11) {
-                    colorIndex = 0
-                }
-                if (paramValue != "" && !gotParam) {
-                    if (unique_key == paramValue) {
-                        skillsDetailsDisplayPropertyArray[index] = true
-                        gotParam = true
-                        skillsHTML += `<div class="col-lg-4" id="${unique_key}" style="padding-left: 10px;padding-right: 10px;margin-top:15px;"><div class="skill" onclick="toggleSkillDetail(${index})"><table><tr><td id="skillColor${index}" style="transition: border-bottom-left-radius 1s;background-color:${colorsArray[colorIndex]};width: 6px;border-top-left-radius: 5px;border-bottom-left-radius: 0px;"></td><td style="padding:7px;"><h5 class="my_text" style="margin: 0px">${item.title}</h5></td></tr></table><div style="font-size: 14px;margin-top: 4px;padding-left: 13px;padding-right: 13px;padding-bottom:7px;height: auto;opacity: 1;transform: scaleY(1);transform-origin: top;transition: opacity 1s,font-size 0.5s,margin-top 0.8s,transform 1s" id="skillDetail${index}" class="my_text">${item.description}</div></div></div>`
-                        return
-                    }
-                }
-                skillsHTML += `<div class="col-lg-4" id="${unique_key}" style="padding-left: 10px;padding-right: 10px;margin-top:15px;"><div class="skill" onclick="toggleSkillDetail(${index})"><table><tr><td id="skillColor${index}" style="transition: border-bottom-left-radius 1s;background-color:${colorsArray[colorIndex]};width: 6px;border-top-left-radius: 5px;border-bottom-left-radius: 5px;"></td><td style="padding:7px;"><h5 class="my_text" style="margin: 0px">${item.title}</h5></td></tr></table><div style="font-size: 0px;margin-top: 0px;padding-left: 13px;padding-right: 13px;padding-bottom:0px;height: auto;opacity: 0;transform: scaleY(0);transform-origin: top;transition: opacity 1s,font-size 0.5s,margin-top 0.8s,transform 1s" id="skillDetail${index}" class="my_text">${item.description}</div></div></div>`
-                colorIndex++
-            })
-            document.getElementById('myskills').innerHTML = skillsHTML
-            colorIndex = 0
-            let text = ""
-            handsOns.forEach((item, index) => {
-                if (colorIndex == 11) {
-                    colorIndex = 0
-                }
-                text += `<div class="col-xl-6" id='${generateSkillKey(item)}'style="padding-left: 10px;padding-right: 10px;margin-top:10px"><h5 class="my_text"><span style="color:${colorsArray[colorIndex]};">✦ </span> ${item}</h5></div>`
-                colorIndex++
-            })
-            document.getElementById('myhandsOn').innerHTML = text
-            try {
-                let focusID = document.getElementById(paramValue)
-                focusID.scrollIntoView(false)
-            } catch (error) { }
-        }
-
-        const toggleSkillDetail = skillIndex => {
-            if (skillsDetailsDisplayPropertyArray[skillIndex]) {
-                skillsDetailsDisplayPropertyArray[skillIndex] = false
-                document.getElementById(`skillDetail${skillIndex}`).style.fontSize = "0px"
-                document.getElementById(`skillDetail${skillIndex}`).style.opacity = "0"
-                document.getElementById(`skillDetail${skillIndex}`).style.marginTop = "0px"
-                document.getElementById(`skillDetail${skillIndex}`).style.paddingBottom = "0px"
-                document.getElementById(`skillDetail${skillIndex}`).style.transform = "scaleY(0)"
-                document.getElementById(`skillColor${skillIndex}`).style.borderBottomLeftRadius = "5px"
-            } else {
-                skillsDetailsDisplayPropertyArray[skillIndex] = true
-                document.getElementById(`skillDetail${skillIndex}`).style.fontSize = "14px"
-                document.getElementById(`skillDetail${skillIndex}`).style.opacity = "1"
-                document.getElementById(`skillDetail${skillIndex}`).style.marginTop = "4px"
-                document.getElementById(`skillDetail${skillIndex}`).style.paddingBottom = "7px"
-                document.getElementById(`skillDetail${skillIndex}`).style.transform = "scaleY(1)"
-                document.getElementById(`skillColor${skillIndex}`).style.borderBottomLeftRadius = "0px"
-            }
-        }
-    </script> -->
-    <script type="text/javascript" src="script/htmlJs/skills.js"></script>
-
-
-    <!-- STYLE -->
-    <link rel="stylesheet" type="text/css" href="style/popup.css">
-    <link rel="stylesheet" type="text/css" href="style/common.css">
-    <link rel="stylesheet" type="text/css" href="style/style.css">
-    <link rel="stylesheet" type="text/css" href="style/skills.css">
-    <link rel="stylesheet" type="text/css" href="style/redesign.css">
-
-
-    <title>Shree Govind Jee</title>
-    <link rel="icon" href="assets/images/profile/logo.png" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | Shree Govind Jee</title>
+  <meta name="description" content="Skills and technologies.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/profile/logo.svg"><link rel="alternate icon" href="assets/images/profile/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style/happy.css">
 </head>
-
-
-
-<body class="page_background">
-
-    <div id="searchDialog" class="my_fade_in"
-        style="background-color: #121212F0;position: fixed;z-index: 6000;height: 100vh;width: 100vw;padding-bottom: 10vh;visibility: hidden;opacity: 0; transition: 1s;">
-        <div style="height: 10vh;">
-            <span style="right:0;margin-right:10px;margin-top:10px;position: absolute;cursor: pointer;"
-                onclick="closeSearchDialog()">
-                <img src="assets/images/highlights/icons/dark/close.png" style="width: 22px;height: 22px;" />
-            </span>
-        </div>
-
-        <div class="my_fade_in" id="searchSuggestion" onclick="onSearchSuggestionClick()"
-            style="width: fit-content;margin-left: 5vw;margin-right: 5vw;color: #DEE4E7;background-color: #d3d2d21a;border-color: #ffefb9;border-width: 0.2px;border-style: solid;margin-bottom: 15px;border-radius: 100px;padding-left: 10px;padding-right:15px;font-size: 13px;display: none;cursor: pointer;">
-            💡
-            <i>
-                Searching for
-                <b id="searchSuggestionSection"></b>
-                ?
-            </i>
-        </div>
-
-        <input type="text" class="my_fade_in"
-            style="background-color: #FDFDFD1A;width: 90vw;margin-left: 5vw;color: #DEE4E7;border:0;height: 36px;border-radius: 100px;padding-left: 20px;margin-bottom: 20px;"
-            placeholder="Search anything..." id="searchTermTB" onkeyup="getSearchResults(this)" />
-
-
-        <div class="dropdown my_fade_in">
-            <button class="my_search_dropdown"
-                style="background-color: #FDFDFD1A;border: none;outline: none;margin-left: 5vw;width: 90vw;border-radius: 100px;text-align: start;height: 36px;padding-left: 20px;"
-                type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" id="dropDownValue">
-                ▼ Search in All
-            </button>
-            <div class="dropdown-menu my_fade_in" aria-labelledby="dropdownMenu2"
-                style="background-color: #121212EA;border-radius: 10px;" id="searchDropDownId">
-            </div>
-        </div>
-
-        <div id="searchResultArea"
-            style="margin-left: 5vw;width: 90vw;overflow-y: auto;height: calc(86% - 92px);margin-top: 10px;padding-top: 10px;padding-bottom: 10px; padding-left: 10px; padding-right: 10px;">
-        </div>
-    </div>
-
-    <div id="helpDialog" class="my_fade_in"
-        style="background-color: #121212F0;position: fixed;z-index: 5000;height: 100vh;width: 100vw;padding-bottom: 10vh;visibility: hidden;opacity: 0; transition: 1s;">
-        <div style="height: 10vh;">
-            <span style="right:0;margin-right:10px;margin-top:10px;position: absolute;cursor: pointer;"
-                onclick="closeHelphDialog()">
-                <img src="assets/images/highlights/icons/dark/close.png" style="width: 22px;height: 22px;" />
-            </span>
-        </div>
-        <div id="helpInfoText"
-            style="overflow-y: auto;scroll-behavior: auto;height: 90vh;padding-bottom: 10px;color: #FDFDFD;"></div>
-    </div>
-
-
-    <nav class="navbar sticky-top navbar-expand-lg navbar-dark nav_bar_background">
-        <a class="navbar-brand" href="#" onclick="openSearchDialog()">
-            Shree Govind Jee
-        </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">
-                        Profile</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="education_certifications.html">
-                        Education & Certifications
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="work_exp.html">
-                        Work Experience
-                    </a>
-                </li>
-                <li class="nav-item active">
-                    <a class="nav-link">
-                        Skills
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="apps" href="apps.html">
-                        Apps
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="github_repo" href="github_repos.html">
-                        Github repositories
-                    </a>
-                </li>
-
-                <li class="nav-item active" id="helpLabel"></li>
-            </ul>
-
-            <ul class="nav navbar-nav navbar-right">
-                <li class="nav-item active" id="darkModeLabel"></li>
-            </ul>
-        </div>
-    </nav>
-
-
-    <!-- PAGE HEADER -->
-    <div class="page-header-banner">
-        <div class="container-fluid" style="max-width:1100px;">
-            <span class="page-header-accent">Technical Skills</span>
-            <h1>Skills & Technologies</h1>
-            <p>Click on any skill to learn more about it</p>
-        </div>
-    </div>
-
-    <div class="container-fluid content-area" style="max-width:1100px;">
-        <div class="row my_fade_in" id="myskills" style="margin-top:1rem;"></div>
-
-        <div class="section-heading my_fade_in" style="margin-top:2rem;">
-            <div class="section-heading-dot"></div>
-            <h2>Hands-on experience</h2>
-            <div class="section-heading-line"></div>
-        </div>
-        <div class="row my_fade_in" id="myhandsOn" style="margin-bottom:2rem;"></div>
-    </div>
-
+<body data-page="skills">
+  <div id="site-nav"></div>
+  <main id="app"></main>
+  <div id="site-footer"></div>
+  <script src="script/jsonData/skills.js"></script>
+  <script src="script/happy.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const COL = ["#19b394", "#4c8dff", "#8a6cff", "#ff8a4c", "#e0527a", "#c99a10", "#2aa6c8", "#58a64a", "#c0568f", "#5b6b7a"];
+  const BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
+  const ICON = { "Java": "java/java-original", "Python": "python/python-original", "Scala": "scala/scala-original", "Go": "go/go-original", "C": "c/c-original", "C++": "cplusplus/cplusplus-original", "JavaScript": "javascript/javascript-original", "Apache Kafka": "apachekafka/apachekafka-original", "RabbitMQ": "rabbitmq/rabbitmq-original", "Docker": "docker/docker-original", "Kubernetes": "kubernetes/kubernetes-original", "Helm": "helm/helm-original", "Argo CD": "argocd/argocd-original", "AWS (S3)": "amazonwebservices/amazonwebservices-original", "Snowflake": "https://cdn.simpleicons.org/snowflake/29B5E8", "Databricks": "https://cdn.simpleicons.org/databricks/FF3621", "Avro": "https://cdn.simpleicons.org/apacheavro/0f6ab4", "Azure (ADLS)": "azure/azure-original", "GCP": "googlecloud/googlecloud-original", "React.js": "react/react-original", "Node.js": "nodejs/nodejs-original", "Express.js": "express/express-original", "HTML5": "html5/html5-original", "CSS3": "css3/css3-original", "SCSS": "sass/sass-original", "Bootstrap": "bootstrap/bootstrap-original", "Tailwind CSS": "tailwindcss/tailwindcss-original", "Apache Spark": "apachespark/apachespark-original", "MySQL": "mysql/mysql-original", "MongoDB": "mongodb/mongodb-original", "PostgreSQL": "postgresql/postgresql-original", "Git": "git/git-original", "GitHub": "github/github-original", "JavaFX": "java/java-original", "Servlets": "java/java-original", "JEE (Jakarta EE)": "java/java-original", "Swing": "java/java-original" };
+  /* logo when we have one, monogram text otherwise (also if the image fails to load) */
+  const badge = (t, cls) => `<span class="${cls}"><b>${esc(mono(t))}</b>${ICON[t] ? `<img src="${logoLocal(/^https?:/.test(ICON[t]) ? ICON[t] : BASE + ICON[t] + ".svg")}" data-cdn="${/^https?:/.test(ICON[t]) ? ICON[t] : BASE + ICON[t] + ".svg"}" alt="" loading="lazy" onload="this.parentNode.classList.add('logo')" onerror="logoErr(this)">` : ""}</span>`;
+  const mono = t => t.replace(/[^A-Za-z0-9+#]/g, "").slice(0, 2);
+  const total = skillCategories.reduce((n, c) => n + c.items.length, 0);
+  const cats = skillCategories;
+  document.getElementById("app").innerHTML = pageHead("Skills", 'The <span class="grad">toolbox</span>', "Pick any skill to see where I've used it.") + `
+  <section><div class="wrap">
+    <div class="sk-stats reveal"><div><b>${cats.length}</b><span>categories</span></div><div><b>${total}</b><span>skills</span></div><div><b>${cats[0].items.length}</b><span>languages</span></div><div><b>${cats.filter(c => /Cloud|Data/.test(c.category)).reduce((n, c) => n + c.items.length, 0)}</b><span>cloud and data tools</span></div></div>
+    <div class="toolbar"><input class="search" id="q" type="text" placeholder="Search a skill, e.g. Kafka"><div class="filters" id="f"></div></div>
+    <div class="sk-layout">
+      <div class="sk-grid" id="grid"></div>
+      <aside class="sk-spot" id="spot"></aside>
+    </div></div></section>`;
+  let sel = [0, 0], cat = -1;
+  const drawF = () => {
+    document.getElementById("f").innerHTML = ["All", ...cats.map(c => c.category)].map((t, i) => `<button class="chip ${i - 1 === cat ? "on" : ""}" data-c="${i - 1}">${esc(t)}</button>`).join("");
+    document.querySelectorAll("#f .chip").forEach(b => b.onclick = () => { cat = +b.dataset.c; drawF(); drawG(); });
+  };
+  const drawG = () => {
+    const q = document.getElementById("q").value.trim().toLowerCase();
+    document.getElementById("grid").innerHTML = cats.map((c, ci) => cat >= 0 && cat !== ci ? "" : `<div class="sk-card ${ci === 0 || ci === cats.length - 1 ? "wide" : ""} reveal in" style="--c:${COL[ci % COL.length]}">
+      <h3><span class="ic">${c.icon}</span>${esc(c.category)}<em>${c.items.length}</em></h3>
+      <div class="sk-tiles">${c.items.map((it, ii) => { const hit = !q || it.title.toLowerCase().includes(q); return `<button class="sk-tile ${sel[0] === ci && sel[1] === ii ? "on" : ""} ${hit ? "" : "dim"}" data-c="${ci}" data-i="${ii}">${badge(it.title, "mn")}<span class="nm">${esc(it.title)}</span></button>`; }).join("")}</div></div>`).join("");
+    document.querySelectorAll(".sk-tile").forEach(b => b.onclick = () => { sel = [+b.dataset.c, +b.dataset.i]; drawG(); drawS(true); });
+  };
+  const drawS = fromClick => {
+    const c = cats[sel[0]], it = c.items[sel[1]], col = COL[sel[0] % COL.length];
+    const sp = document.getElementById("spot");
+    sp.style.setProperty("--c", col);
+    sp.innerHTML = `<div class="sp-in"><div class="sp-top">${badge(it.title, "sp-mn")}<span class="pill">${c.icon} ${esc(c.category)}</span></div>
+      <h2>${esc(it.title)}</h2><p>${esc(it.description)}</p>
+      <div class="sp-rel"><small>Also in ${esc(c.category)}</small><div class="tags">${c.items.map((x, i) => i === sel[1] ? "" : `<button class="skill-chip" data-i="${i}">${esc(x.title)}</button>`).join("")}</div></div></div>`;
+    sp.querySelectorAll(".skill-chip").forEach(b => b.onclick = () => { sel = [sel[0], +b.dataset.i]; drawG(); drawS(true); });
+    if (fromClick && window.innerWidth < 1000) sp.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  document.getElementById("q").oninput = () => {
+    drawG(); const q = document.getElementById("q").value.trim().toLowerCase();
+    if (!q) return;
+    for (let ci = 0; ci < cats.length; ci++) { const ii = cats[ci].items.findIndex(x => x.title.toLowerCase().includes(q)); if (ii >= 0) { sel = [ci, ii]; drawG(); drawS(false); break; } }
+  };
+  drawF(); drawG(); drawS(false);
+});
+  </script>
 </body>
-
 </html>

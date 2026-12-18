@@ -4,9 +4,18 @@ let work = [
         companyLogo: "innovaccer.png",
         role: "Software Development Engineer – Platform Engineering",
         companyOfficialWebsite: 'https://innovaccer.com/',
-        companyJoiningDate: '01-01-2026',
+        companyJoiningDate: '09-01-2025',
         companyLeavingDate: 'Present',
         projects: [
+            {
+                client: "Connectors [Data Sharing Services]",
+                clientLogo: "algovisualizer.png",
+                clientWebsite: 'https://innovaccer.com/',
+                projectRoleDesc: 'Built and managed the connectors that bring data from client systems into our platform. Worked on a Webhook Connector that lets users send JSON, TXT or CSV files directly in Parquet format, landing on a custom path in our cloud. Built database connectors on top of Airbyte for Oracle, MSSQL, Snowflake and Postgres, connecting to client databases and moving their data to our cloud (AWS, Azure, GCP), along with the other operations around them. Also worked on Snowflake-Shared, covering how data is transferred from Snowflake to Snowflake.',
+                projectJoiningDate: '01-01-2026',
+                projectEndDate: 'Present'
+            },
+
             {
                 client: "Data Ingestion Pipeline",
                 clientLogo: "algovisualizer.png",
@@ -16,10 +25,10 @@ let work = [
                 projectEndDate: 'Present'
             },
             {
-                client: "Kafka Pipeline – Snowflake → Databricks → Elasticsearch",
+                client: "DataStream Platform",
                 clientLogo: "algovisualizer.png",
                 clientWebsite: 'https://innovaccer.com/',
-                projectRoleDesc: 'Architected a production-grade Kafka pipeline with a Snowflake → Databricks → Elasticsearch flow, resolving broker limit issues via dynamic topic configuration and broker-level threshold controls. Optimized payloads with Avro serialization to reduce overhead. Built an overflow routing system directing excess data to AWS, backed by a retry + DLQ strategy for fault tolerance and zero message loss.',
+                projectRoleDesc: 'Built an end-to-end data observability platform that tracks raw data sent by clients, how it is mapped to different file formats, and how it is processed from files into L1 databases. Custom and standard Quality Rules then refine the data as it moves from L1 to L2 databases. The platform surfaces data drop and quality drop at every stage and suggests the likely root cause with approximately 70-80% accuracy, helping data engineers pinpoint problem files and issues faster.',
                 projectJoiningDate: '01-01-2026',
                 projectEndDate: 'Present'
             },
@@ -32,14 +41,21 @@ let work = [
                 projectEndDate: 'Present'
             },
             {
+                client: "Kafka Pipeline – Snowflake → Databricks → Elasticsearch",
+                clientLogo: "algovisualizer.png",
+                clientWebsite: 'https://innovaccer.com/',
+                projectRoleDesc: 'Architected a production-grade Kafka pipeline with a Snowflake → Databricks → Elasticsearch flow, resolving broker limit issues via dynamic topic configuration and broker-level threshold controls. Optimized payloads with Avro serialization to reduce overhead. Built an overflow routing system directing excess data to AWS, backed by a retry + DLQ strategy for fault tolerance and zero message loss.',
+                projectJoiningDate: '01-01-2026',
+                projectEndDate: 'Present'
+            },
+            {
                 client: "Agent-Driven Vulnerability Remediation",
                 clientLogo: "algovisualizer.png",
                 clientWebsite: 'https://innovaccer.com/',
                 projectRoleDesc: 'Architected an agent-driven vulnerability remediation workflow to automate SLA-based security fixes across Python, Scala, Java, and Node.js repositories. Integrated UV, Scala CLI, and Claude to analyze cross-dependency relationships and repository context, enabling context-aware dependency upgrades and reducing manual effort while minimizing the risk of breaking downstream dependencies.',
                 projectJoiningDate: '01-01-2026',
                 projectEndDate: 'Present'
-            },
-        ]
+            },        ]
     },
     {
         companyName: "Open Source & Projects",
