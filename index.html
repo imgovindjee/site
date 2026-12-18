@@ -1,876 +1,367 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-    <meta name="description"
-        content="Explore Shree Govind Jee's passion, apps, education, work experiences, skills, and more on his official website. Discover code samples and achievements in tech." />
-    <meta name="copyright" content="Shree Govind Jee" />
-    <meta name="keywords"
-        content="Shree Govind Jee,Shree Govind Jee,java,python,android java,android,react native,flutter,ios,swift,kotlin" />
-    <meta name="DC.title" content="Shree Govind Jee" />
-    <meta name="title" content="Shree Govind Jee" />
-    <meta name="robots" content="index,follow">
-    <meta name="author" content="Shree Govind Jee" />
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://imgovindjee.github.io/site/">
-    <meta property="og:title" content="Shree Govind Jee">
-    <meta property="og:description"
-        content="Explore Shree Govind Jee's passion, apps, education, work experiences, skills, and more on his official website. Discover code samples and achievements in tech.">
-    <meta property="og:image" content="assets/images/profile/tab_icon.png">
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://imgovindjee.github.io/site/">
-    <meta property="twitter:title" content="Shree Govind Jee">
-    <meta property="twitter:description"
-        content="Explore Shree Govind Jee's passion, apps, education, work experiences, skills, and more on his official website. Discover code samples and achievements in tech.">
-    <meta property="twitter:image" content="assets/images/tab_icon.png">
-
-
-    <!-- CDN's -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
-        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
-        crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
-        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
-        crossorigin="anonymous"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
-        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
-        crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
-    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
-
-
-    <!-- SCRIPT -->
-    <script type="text/javascript" src="script/myScript.js"></script>
-    <script type="text/javascript" src="script/popup.js"></script>
-    <script type="text/javascript" src="script/loc.js"></script>
-    <script type="text/javascript" src="script/jsonData/app.js"></script>
-    <script type="text/javascript" src="script/jsonData/github_repos.js"></script>
-    <script type="text/javascript" src="script/jsonData/work.js"></script>
-    <script type="text/javascript" src="script/jsonData/skills.js"></script>
-    <script type="text/javascript" src="script/jsonData/education_certificate.js"></script>
-    <script type="text/javascript" src="script/jsonData/highlight.js"></script>
-    <script type="text/javascript" src="script/jsonData/socialID.js"></script>
-    <script type="text/javascript" src="script/script2/index.js"></script>
-    <script type="text/javascript" src="script/script2/search.js"></script>
-    <script type="text/javascript" src="script/script2/common.js"></script>
-
-    <!-- <script>
-        $(document).ready(() => {
-			initNav()
-			isProfilePage = true
-			let status = (getDarkModeStatus() === "ON" ? true : false)
-			document.getElementById("darkModeSwitch").src = status ? "assets/images/nav/on.png" : "assets/images/nav/off.png"
-			darkMode(status)
-			try {
-				document.getElementById("profile_image").style.transition = "transform 2s"
-				document.getElementById("profile_image").style.transform = "scale(1.1)"
-			} catch (e) { }
-			showNotificaionAccordingToMode(status)
-			initializeHighlights()
-
-			window.addEventListener("orientationchange", function () {
-				setTimeout(() => {
-					initializeHighlights()
-				}, 1000);
-			}, false);
-			setKeyListener()
-			validateTheParams()
-			cleanUpBeforeClosingSearch()
-			fillHelpInfo()
-			document.getElementById('loc').innerHTML = Math.round(loc).toLocaleString("en-IN")
-		})
-
-		const validateTheParams = () => {
-			let highlightName = location.search.slice(1)
-			if (highlightName.trim() != "") {
-				try {
-					if (highlights[highlightName] != null) {
-						openHighlight(highlightName)
-						history.replaceState({}, null, 'index.html')
-					}
-				} catch (e) { }
-			}
-		}
-
-		$.mobile.loading().hide()
-
-		const initializeHighlights = () => {
-			let ringsHTMLText = ""
-			let namesHTMLText = ""
-			let counter = 0
-			for (let [key, value] of Object.entries(highlights)) {
-				counter++
-				ringsHTMLText += '<td id="StoryItem"><div id="outerStoryRing" onclick=\'openHighlight("' + key + '")\'><div id="middleStory"><img src="assets/images/highlights/highlightscover/' + value.highlightCoverImage + '" style="height: 57px;width: 57px;border-radius: 100px;" /></div></div></td>'
-				namesHTMLText += '<td id="StoryItem" class="my_text">' + value.highlightName + '</td>'
-			}
-
-			let highlightsHTMLText = "<tr>" + ringsHTMLText + "</tr><tr>" + namesHTMLText + "</tr>"
-			document.getElementById("StoryTable").style.width = (counter * 95) + "px"
-			document.getElementById('StoryTable').innerHTML = highlightsHTMLText
-			if (!isMobile()) {
-				document.getElementById("nextImageBtn").style.marginRight = "10px"
-				document.getElementById("prevImageBtn").style.marginLeft = "10px"
-			}
-		}
-
-
-		let storyCounter = 0
-		let currentHighlightObj = null
-		let hightlightTimeout = null
-		let currentHightlightLocation = null
-		let currentHighlightName = null
-		const openHighlight = highlightId => {
-			currentHighlightName = highlightId
-			currentHighlightObj = highlights[highlightId]
-			validateLocationVisibilty(true)
-			showHighlightTitle(currentHighlightObj.highlightName, true)
-			hightlightTimeout = setTimeout(() => {
-				showHighlightTitle("", false)
-			}, 5000)
-			openImageDiv()
-			validateForHighlightNavButtons()
-			setImageOrVideo(currentHighlightObj.stories[storyCounter])
-			isStoryOpen = true
-		}
-
-		const validateLocationVisibilty = isFirstTimeLoad => {
-			currentHightlightLocation = currentHighlightObj.location
-			document.getElementById("locationBtn").style.visibility = "hidden"
-			if (currentHightlightLocation != null) {
-				let delayTime = isFirstTimeLoad ? 0 : 500
-				setTimeout(() => {
-					document.getElementById("locationBtn").style.visibility = "visible"
-					document.getElementById("locationText").innerHTML = currentHightlightLocation.locationText
-				}, delayTime);
-				return
-			}
-			document.getElementById("locationBtn").style.visibility = "hidden"
-		}
-
-		const setImageOrVideo = story => {
-			if (story.type == "img") {
-				document.getElementById("ImageVideoConatainer").innerHTML = '<img id="StoryImage" src="assets/images/highlights/stories/' + story.src + '" loading="lazy" />'
-				document.getElementById("StoryImage").style.height = "100vh"
-			} else {
-				document.getElementById("ImageVideoConatainer").innerHTML = '<video id="StoryImage" src="assets/images/highlights/stories/' + story.src + '" controls loop autoplay>This browser does not support video.</video>'
-			}
-
-			if (isMobile()) {
-				if (!isPortrait()) {
-					document.getElementById("StoryImage").style.height = "100vh"
-					document.getElementById("HighlightTitle").style.fontSize = "12px"
-				} else {
-					let storyImageObj = document.getElementById("StoryImage").style
-					storyImageObj.height = "100vh"
-					storyImageObj.width = "100vw"
-					storyImageObj.objectFit = "cover"
-				}
-			} else {
-				document.getElementById("StoryImage").style.height = "100vh"
-			}
-		}
-
-		const openImageDiv = () => {
-			const imageDivStyle = document.getElementById("ImageDiv").style
-			imageDivStyle.height = "100vh"
-			imageDivStyle.width = "100vw"
-			imageDivStyle.marginTop = "0vh"
-			imageDivStyle.marginBottom = "0vh"
-			imageDivStyle.marginRight = "0vw"
-			imageDivStyle.marginLeft = "0vw"
-			imageDivStyle.opacity = "1.0"
-		}
-
-		const closeImageDiv = () => {
-			storyCounter = 0
-			currentHighlightObj = null
-			currentHighlightName = null
-			clearTimeout(hightlightTimeout)
-			const imageDivStyle = document.getElementById("ImageDiv").style
-			imageDivStyle.height = "0vh"
-			imageDivStyle.width = "0vw"
-			imageDivStyle.marginTop = "50vh"
-			imageDivStyle.marginBottom = "50vh"
-			imageDivStyle.marginRight = "50vw"
-			imageDivStyle.marginLeft = "50vw"
-			imageDivStyle.opacity = "0.3"
-			setTimeout(() => {
-				document.getElementById("ImageVideoConatainer").innerHTML = ""
-			}, 300)
-			isStoryOpen = false
-		}
-
-		const next = () => {
-			storyCounter++
-			validateForHighlightNavButtons()
-			if (storyCounter > currentHighlightObj.stories.length - 1) {
-				storyCounter = 0
-				currentHighlightName = currentHighlightObj.nextHighlightID
-				currentHighlightObj = highlights[currentHighlightObj.nextHighlightID]
-				showHighlightTitle("", false)
-				clearTimeout(hightlightTimeout)
-				nextHighlightAnim()
-				validateLocationVisibilty(false)
-				showHighlightTitle(currentHighlightObj.highlightName, true)
-				hightlightTimeout = setTimeout(() => {
-					showHighlightTitle("", false)
-				}, 5000)
-			}
-			setImageOrVideo(currentHighlightObj.stories[storyCounter])
-		}
-
-		const previous = () => {
-			storyCounter--
-			validateForHighlightNavButtons()
-			if (storyCounter < 0) {
-				currentHighlightName = currentHighlightObj.previousHighlightID
-				currentHighlightObj = highlights[currentHighlightObj.previousHighlightID]
-				storyCounter = currentHighlightObj.stories.length - 1
-				showHighlightTitle("", false)
-				clearTimeout(hightlightTimeout)
-				prevHighlightAnim()
-				validateLocationVisibilty(false)
-			}
-			setImageOrVideo(currentHighlightObj.stories[storyCounter])
-		}
-
-		const validateForHighlightNavButtons = () => {
-			if (currentHighlightObj.nextHighlightID == null && storyCounter >= (currentHighlightObj.stories.length - 1)) {
-				document.getElementById("nextBtn").style.display = "none"
-			} else {
-				document.getElementById("nextBtn").style.display = "block"
-			}
-			if (currentHighlightObj.previousHighlightID == null && storyCounter <= 0) {
-				document.getElementById("previousBtn").style.display = "none"
-			} else {
-				document.getElementById("previousBtn").style.display = "block"
-			}
-		}
-
-		const nextHighlightAnim = () => {
-			const imageDivStyle = document.getElementById("ImageDiv").style
-			imageDivStyle.width = "0vw"
-			setTimeout(() => {
-				imageDivStyle.right = "0"
-				imageDivStyle.width = "100vw"
-				setTimeout(() => { imageDivStyle.right = "auto" }, 500)
-			}, 200)
-		}
-
-		const prevHighlightAnim = () => {
-			const imageDivStyle = document.getElementById("ImageDiv").style
-			imageDivStyle.right = "0"
-			imageDivStyle.width = "0vw"
-			setTimeout(() => {
-				imageDivStyle.right = "auto"
-				imageDivStyle.width = "100vw"
-			}, 200)
-		}
-
-		const showHighlightTitle = (titleText, show) => {
-			let highlighttitleObj = document.getElementById("HighlightTitle")
-			highlighttitleObj.innerHTML = titleText
-			if (show) {
-				highlighttitleObj.style.display = "block"
-				highlighttitleObj.style.opacity = "1"
-			} else {
-				highlighttitleObj.style.opacity = "0"
-				highlighttitleObj.style.display = "none"
-			}
-		}
-
-		if (isMobile()) {
-			$(document).on("pagecreate", "#pageone", () => {
-				$("#ImageVideoConatainer").on("swiperight", previousStoryViaTouchOrKey)
-				$("#ImageVideoConatainer").on("swipeleft", nextStoryViaTouchOrKey)
-				$("#ImageVideoConatainer").on("swipedown", closeImageDiv)
-			})
-		}
-
-		const showLocationOnMap = () => {
-			document.getElementById('locationDialog').style.visibility = "visible"
-			if (isSafari() && isMobile()) {
-				document.getElementById('locationInnerDialog').style.height = "80vh"
-				document.getElementById('locationInnerDialog').style.marginTop = "10vh"
-				document.getElementById('locationInnerDialog').style.marginBottom = "10vh"
-			} else {
-				document.getElementById('locationInnerDialog').style.height = "90vh"
-				document.getElementById('locationInnerDialog').style.marginTop = "5vh"
-				document.getElementById('locationInnerDialog').style.marginBottom = "5vh"
-			}
-			document.getElementById('locationInnerDialog').style.width = "90vw"
-			document.getElementById('locationInnerDialog').style.marginLeft = "5vw"
-			document.getElementById('locationInnerDialog').style.marginRight = "5vw"
-			setTimeout(() => {
-				if (isMapOpen) {
-					document.getElementById('locationMap').src = currentHightlightLocation.locationLink
-					const collection = document.getElementsByClassName("locationDialogButton")
-					collection[0].style.visibility = "visible"
-					collection[1].style.visibility = "visible"
-					collection[2].style.visibility = "visible"
-					collection[3].style.visibility = "visible"
-				}
-			}, 800);
-			isMapOpen = true
-		}
-
-		const closeLocationOnMap = () => {
-			isMapOpen = false
-			document.getElementById('locationDialog').style.visibility = "visible"
-			document.getElementById('locationInnerDialog').style.height = "0vh"
-			document.getElementById('locationInnerDialog').style.width = "0vw"
-			document.getElementById('locationInnerDialog').style.marginLeft = "50vw"
-			document.getElementById('locationInnerDialog').style.marginRight = "50vw"
-			document.getElementById('locationInnerDialog').style.marginTop = "50vh"
-			document.getElementById('locationInnerDialog').style.marginBottom = "50vh"
-			document.getElementById('locationMap').src = 'about:blank'
-			document.getElementById('locationDialog').style.visibility = "hidden"
-			const collection = document.getElementsByClassName("locationDialogButton")
-			collection[0].style.visibility = "hidden"
-			collection[1].style.visibility = "hidden"
-			collection[2].style.visibility = "hidden"
-			collection[3].style.visibility = "hidden"
-		}
-
-		const shareMapLink = () => {
-			let txt = 'Shree Govind Jee | Here is the link to the ' + currentHighlightObj.highlightName + ' location'
-			shareLink(txt, currentHightlightLocation.locationDetailsLink, 'Map location has been copied', 'Unable to copy map location')
-		}
-
-		const shareHighlight = () => {
-			let txt = 'Check out Shree Govind Jee\'s highlight - ' + currentHighlightObj.highlightName
-			shareLink(txt, 'https://imgovindjee.github.io/site?' + currentHighlightName, 'Highlight link has been copied', 'Unable to copy highlight link')
-		}
-    </script> -->
-    <script type="text/javascript" src="script/htmlJs/index.js"></script>
-
-
-    <!-- STYLE -->
-    <link rel="stylesheet" type="text/css" href="style/popup.css">
-    <link rel="stylesheet" type="text/css" href="style/common.css">
-    <link rel="stylesheet" type="text/css" href="style/style.css">
-    <link rel="stylesheet" type="text/css" href="style/index.css">
-    <link rel="stylesheet" type="text/css" href="style/redesign.css">
-    <style>
-      /* ── HERO BANNER ── */
-      .hero-banner {
-        background: linear-gradient(135deg, #3730A3 0%, #4F46E5 45%, #7C3AED 100%);
-        height: 260px;
-        position: relative;
-        overflow: hidden;
-      }
-      .hero-banner::before {
-        content: '';
-        position: absolute;
-        top: -60px; right: -60px;
-        width: 260px; height: 260px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.06);
-      }
-      .hero-banner::after {
-        content: '';
-        position: absolute;
-        bottom: -40px; left: 15%;
-        width: 180px; height: 180px;
-        border-radius: 50%;
-        background: rgba(6,182,212,0.10);
-      }
-      /* override old carousel */
-      #demo { display: none !important; }
-
-      /* ── PROFILE AREA ── */
-      .about_container {
-        border-top-left-radius: 24px;
-        border-top-right-radius: 24px;
-        margin-top: -60px !important;
-        padding-top: 0 !important;
-        background: var(--page_bg, #F5F5F5) !important;
-      }
-      #profile_image {
-        margin-top: -80px !important;
-        border: 4px solid #fff !important;
-        box-shadow: 0 8px 32px rgba(79,70,229,0.22) !important;
-        width: 140px !important;
-        height: 140px !important;
-        object-fit: cover !important;
-      }
-      #stat-chips-row { margin-top: clamp(50px, 10vw, 80px); }
-
-      /* ── MOBILE OVERRIDES (must come after base rules) ── */
-      @media (max-width: 576px) {
-        .hero-banner { height: 160px; }
-        .hero-banner h1 { font-size: 1.5rem !important; }
-        .hero-banner p { font-size: 13px !important; }
-        .about_container {
-          position: relative !important;
-          margin-top: 0 !important;
-          border-top-left-radius: 0 !important;
-          border-top-right-radius: 0 !important;
-          padding-bottom: 0.5rem !important;
-          display: flex !important;
-          justify-content: center !important;
-        }
-        #profile_image {
-          margin-top: 1.2rem !important;
-          width: 100px !important;
-          height: 100px !important;
-        }
-        #below-profile-content {
-          margin-top: 0 !important;
-        }
-        #stat-chips-row {
-          margin-top: 0.5rem !important;
-        }
-      }
-
-      /* ── STAT CHIPS ── */
-      .stat-chips {
-        display: flex;
-        justify-content: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        margin: 1.2rem 0;
-      }
-      /* stat-chip glass handled by redesign.css; only layout here */
-      .stat-chip {
-        border-radius: 14px;
-        padding: 12px 22px;
-        text-align: center;
-        min-width: 85px;
-      }
-      .stat-chip-num {
-        font-size: 1.5rem;
-        font-weight: 700;
-        background: linear-gradient(135deg, #4F46E5, #06B6D4);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        line-height: 1.2;
-      }
-      .stat-chip-label { font-size: 11px; color: var(--text_muted, #64748B); margin-top: 2px; }
-
-      /* ── SOCIAL ICONS ── */
-      .social_icon {
-        width: 36px !important;
-        height: 36px !important;
-        margin: 5px !important;
-        border-radius: 10px;
-        padding: 6px;
-        background: var(--glass-bg, rgba(255,255,255,0.55));
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid var(--glass-border, rgba(255,255,255,0.75));
-        box-shadow: 0 2px 10px rgba(79,70,229,0.08);
-        transition: all 0.2s;
-      }
-      .social_icon:hover {
-        background: var(--glass-hover, rgba(255,255,255,0.70));
-        border-color: rgba(129,140,248,0.5);
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(79,70,229,0.18);
-      }
-
-      /* ── SECTION TILES (replace GIFs) ── */
-      .section-tiles-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-        max-width: 700px;
-        margin: 0 auto;
-        padding: 0 15px;
-      }
-      @media (min-width: 768px) {
-        .section-tiles-grid { grid-template-columns: repeat(3, 1fr); }
-      }
-      .section-tile {
-        border-radius: 16px;
-        padding: 1.4rem 1rem;
-        cursor: pointer;
-        text-align: center;
-        transition: transform 0.2s, box-shadow 0.2s;
-        position: relative;
-        overflow: hidden;
-        text-decoration: none;
-      }
-      .section-tile::after {
-        content: '';
-        position: absolute;
-        top: -30px; right: -30px;
-        width: 90px; height: 90px;
-        border-radius: 50%;
-        background: rgba(255,255,255,0.08);
-      }
-      .section-tile:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.18); }
-      .section-tile-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
-      .section-tile-label { font-size: 13px; font-weight: 600; color: #fff; display: block; }
-      .section-tile-sub { font-size: 11px; color: rgba(255,255,255,0.72); margin-top: 3px; display: block; }
-
-      .tile-edu   { background: linear-gradient(135deg, #4F46E5, #7C3AED); }
-      .tile-work  { background: linear-gradient(135deg, #0284C7, #06B6D4); }
-      .tile-skills{ background: linear-gradient(135deg, #059669, #10B981); }
-      .tile-apps  { background: linear-gradient(135deg, #D97706, #F59E0B); }
-      .tile-github{ background: linear-gradient(135deg, #374151, #6B7280); }
-      .tile-fb    { background: linear-gradient(135deg, #DC2626, #F87171); }
-
-      /* ── HIGHLIGHTS RING ── */
-      #outerStoryRing {
-        background: linear-gradient(45deg, #4F46E5, #7C3AED, #06B6D4, #10B981) !important;
-      }
-
-      /* ── BIO ── */
-      .bio-text {
-        font-size: 15px !important;
-        color: #475569 !important;
-        line-height: 1.8 !important;
-        max-width: 600px;
-        margin: 0 auto;
-        font-style: normal !important;
-      }
-
-      /* ── FOOTER ── */
-      .portfolio-footer {
-        text-align: center;
-        padding: 2rem 1rem;
-        border-top: 1px solid #E2E8F0;
-        color: #94A3B8;
-        font-size: 13px;
-        margin-top: 2rem;
-      }
-
-      /* bio text uses CSS variable — adapts to dark/light automatically */
-      .bio-text { color: var(--text_muted, #64748B) !important; }
-    </style>
-
-
-    <title>Shree Govind Jee</title>
-    <link rel="icon" href="assets/images/profile/logo.png" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shree Govind Jee | Platform Engineer</title>
+  <meta name="description" content="Shree Govind Jee: platform engineer at Innovaccer building high-throughput data pipelines, Kafka streaming and multi-tenant microservices.">
+  <meta name="author" content="Shree Govind Jee">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://imgovindjee.github.io/site/">
+  <meta property="og:title" content="Shree Govind Jee | Platform Engineer">
+  <meta property="og:description" content="Data pipelines, streaming and multi-tenant platforms that hold up at scale.">
+  <meta property="og:image" content="assets/images/profile/profile_image.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/images/profile/logo.svg"><link rel="alternate icon" href="assets/images/profile/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style/happy.css">
 </head>
+<body data-page="home">
+  <div id="site-nav"></div>
 
-
-
-<body class="page_background" data-role="page" id="pageone" onbeforeunload="indexUnLoad()">
-
-    <div id="searchDialog"
-        style="background-color: #121212F0; position: fixed; z-index: 6000; height: 100vh; width: 100vw; padding-bottom: 10vh; visibility: hidden; opacity: 0; transition: 1s;">
-        <div style="height: 10vh;">
-            <span style="right: 0; margin-right: 10px; margin-top: 10px; position: absolute; cursor: pointer;"
-                onclick="closeSearchDialog()">
-                <img src="assets/images/highlights/icons/dark/close.png" alt="shreegovindjee"
-                    style="width: 22px; height: 22px;">
-            </span>
-        </div>
-
-        <div class="my_fade_in" id="searchSuggestion" onclick="onSearchSuggestionClick()"
-            style="width: fit-content;margin-left: 5vw;margin-right: 5vw;color: #DEE4E7;background-color: #d3d2d21a;border-color: #ffefb9;border-width: 0.2px;border-style: solid;margin-bottom: 15px;border-radius: 100px;padding-left: 10px;padding-right:15px;font-size: 13px;display: none;cursor: pointer;">
-            <i>
-                Searching for
-                <b id="searchSuggestionSection"></b>
-                ?
-            </i>
-        </div>
-
-        <input type="text" class="my_fade_in"
-            style="background-color: #FDFDFD1A; width: 90vw;margin-left: 5vw;color: #DEE4E7;border:0;height: 36px;border-radius: 100px;padding-left: 20px;margin-bottom: 20px;"
-            placeholder="Search anything..." id="searchTermTB" onkeyup="getSearchResults(this)" />
-
-        <div class="dropdown my_fade_in">
-            <button class="my_search_dropdown"
-                style="background-color: #FDFDFD1A; border: none;outline: none;margin-left: 5vw;width: 90vw;border-radius: 100px;text-align: start;height: 36px;padding-left: 20px;"
-                type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" id="dropDownValue">
-                ▼ Search in All
-            </button>
-            <div class="dropdown-menu my_fade_in" aria-labelledby="dropdownMenu2"
-                style="background-color: #121212EA;border-radius: 10px;" id="searchDropDownId">
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero2">
+          <div class="hero2-text">
+            <div class="eyebrow">Software Engineer · Platform Engineer · Innovaccer</div>
+            <h1>Ships at scale.<br><span class="grad">Sleeps well.</span></h1>
+            <p class="sub">I build the systems under the systems: scalable backends, platform infrastructure, and foundations teams depend on.</p>
+            <div class="btn-row"><a class="btn" href="work_exp.html">See my work <span>→</span></a><a class="btn ghost" href="https://drive.google.com/file/d/1B6eLNA0AFkazQFQHwz8r5rsHZnZD6l2b/view?usp=drive_link" target="_blank" rel="noopener">View resume <span>↗</span></a></div>
+          </div>
+          <div class="hero2-stats">
+            <div class="stat"><b>50M+</b><span>files in production pipelines</span></div>
+            <div class="stat"><b>&lt; 35 min</b><span>to ingest 1M files end to end</span></div>
+            <div class="stat"><b id="n-apps">23</b><span>apps built and shipped</span></div>
+            <div class="stat"><b id="n-repos">69</b><span>open repositories on GitHub</span></div>
+          </div>
+          <div class="hero2-chat">
+            <div class="chat">
+              <div class="chat-head">
+                <img class="avatar" src="assets/images/profile/profile_image.jpeg" alt="Govind">
+                <div><b>Govind</b><small>Platform Engineer</small></div>
+                <span class="online">ONLINE</span>
+              </div>
+              <div class="chat-body" id="chat"></div>
             </div>
+          </div>
         </div>
-        <div style="margin-left: 5vw;width: 90vw;overflow-y: auto;height: calc(86% - 92px);margin-top: 10px;padding-top: 10px;padding-bottom: 10px; padding-left: 10px; padding-right: 10px;"
-            id="searchResultArea"></div>
+      </div>
     </div>
 
-    <div id="helpDialog" class="my_fade_in"
-        style="background-color: #121212F0;position: fixed;z-index: 5000;height: 100vh;width: 100vw;padding-bottom: 10vh;visibility: hidden;opacity: 0; transition: 1s;">
-        <div style="height: 10vh;">
-            <span style="right:0;margin-right:10px;margin-top:10px;position: absolute;cursor: pointer;"
-                onclick="closeHelphDialog()">
-                <img src="assets/images/highlights/icons/dark/close.png" style="width: 22px;height: 22px;" />
-            </span>
+    <!-- Ticker -->
+    <section class="proof">
+      <div class="wrap reveal"><div class="eyebrow">On the record</div>
+        <h2>Production problems. <span class="grad">Solved quietly.</span></h2></div>
+      <div class="marquee"><div class="marquee-track" id="ticker"></div></div>
+    </section>
+
+    <!-- How I work -->
+    <section id="how" class="how">
+      <div class="how-head">
+        <div class="eyebrow reveal">How I work</div>
+        <h2 class="title reveal">Not a feature factory. A platform that survives Monday morning.</h2>
+        <div class="btn-row reveal"><a class="btn" href="work_exp.html">See my work <span>→</span></a><a class="btn ghost" href="https://drive.google.com/file/d/1B6eLNA0AFkazQFQHwz8r5rsHZnZD6l2b/view?usp=drive_link" target="_blank" rel="noopener">View resume <span>↗</span></a></div>
+      </div>
+      <ol class="hs" id="steps"></ol>
+      <div class="how-r">
+        <div class="how-stick" id="stick">
+          <div class="shot-box"><div class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span class="shot-title" id="shot-title"></span></div>
+            <div class="shot-body" id="scrs"></div>
+          </div></div>
+          <div class="how-prog" id="prog"></div>
         </div>
-        <div style="overflow-y: auto;scroll-behavior: auto;height: 90vh;padding-bottom: 10px;color: #FDFDFD;"
-            id="helpInfoText"></div>
-    </div>
+      </div>
+    </section>
 
-
-    <div id="ImageDiv">
-
-        <div style="background-color: #121212DE;position: absolute;z-index: 4000;height: 100vh;width: 100vw;visibility: hidden;"
-            id="locationDialog">
-            <div id="locationInnerDialog"
-                style="height: 0vh;width: 0vw;margin-top: 50vh;margin-bottom: 50vh;margin-left: 50vw;margin-right: 50vw;border-radius: 10px;-webkit-box-shadow: 0px 0px 2px 0px rgba(112,112,112,1); -moz-box-shadow: 0px 0px 2px 0px rgba(112,112,112,1); box-shadow: 0px 0px 2px 0px rgba(112,112,112,1);transition: 1s;">
-                <iframe id="locationMap"
-                    style="height: calc(100% - 68px);width: 90vw;display:block;border-top-right-radius: 10px;;border-top-left-radius: 10px;transition: 1s;"
-                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" frameBorder="0"
-                    src="about:blank"></iframe>
-                <div style="transition: 1s;background-color: var(--translucent_page_bg);height: 68px;border-bottom-left-radius: 10px;border-bottom-right-radius: 10px;"
-                    id="locationBottomDiv">
-                    <img class="locationDialogButton" src="assets/images/highlights/icons/common/google_map.png"
-                        onclick="window.location.href = currentHightlightLocation.locationDetailsLink"
-                        style="width: 34px;height: 34px;cursor: pointer;" />
-                    <img class="locationDialogButton"
-                        src="assets/images/highlights/icons/common/google_earth_icon.png"
-                        onclick="window.location.href = currentHightlightLocation.locationGoogleEarthLink"
-                        style="width: 34px;height: 34px;cursor: pointer;margin-left: 14px;" />
-                    <img class="locationDialogButton" src="assets/images/highlights/icons/common/share_map.png"
-                        onclick="shareMapLink()" style="width: 34px;height: 34px;cursor: pointer;margin-left: 12px;" />
-                    <img class="locationDialogButton" src="assets/images/highlights/icons/common/close_map.png"
-                        onclick="closeLocationOnMap()"
-                        style="width: 34px;height: 34px;cursor: pointer;margin-left: 12px;" />
-                </div>
-            </div>
+    <!-- Band -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="band reveal">
+          <div class="eyebrow">Design principle</div>
+          <h2 class="title">Throughput is table stakes. Failing safely is the job.</h2>
+          <div class="compare">
+            <div class="cmp"><small>Typical pipeline</small><b>Drops what it can't handle</b><p>Broker limits hit, messages vanish, someone finds out from a dashboard days later.</p></div>
+            <div class="cmp win"><small>What I build</small><b>Retry, DLQ, overflow routing</b><p>Dynamic topic configuration, broker-level thresholds, Avro payloads, and excess data routed to AWS with zero message loss.</p></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <span id="locationBtn"
-            style="left:0;margin-left:10px;margin-top:12px;position: absolute;z-index: 3000; cursor: pointer;
-		background-color:var(--dim_rev_page_bg);padding-top: 2px;padding-bottom: 2px;padding-left: 4px;padding-right: 8px;
-		border-radius: 100px;max-width: 60vw;text-overflow: ellipsis;white-space: nowrap;font-size: 13px;overflow: hidden;color: var(--dim_rev_text_color);"
-            onclick="showLocationOnMap()">
-            <img src="assets/images/highlights/icons/common/location.png" style="width: 18px;height: 18px;" />
-            <span id="locationText"></span>
-        </span>
+    <!-- Selected work -->
+    <section>
+      <div class="wrap">
+        <div class="eyebrow reveal">Selected work</div>
+        <h2 class="title reveal">What I'm building at Innovaccer</h2>
+        <div class="grid g2" style="margin-top:40px" id="work-cards"></div>
+        <div style="margin-top:32px"><a class="btn ghost small" href="work_exp.html">Full experience →</a></div>
+      </div>
+    </section>
 
-        <span style="right:0;margin-right:10px;margin-top:10px;position: absolute;z-index: 3000; cursor: pointer;"
-            onclick="closeImageDiv()">
-            <img src="assets/images/highlights/icons/light/close.png" id="closeImageBtn"
-                style="width: 22px;height: 22px;" />
-        </span>
-        <span id="nextBtn"
-            style="padding-top: 60px;padding-bottom: 60px;padding-left: 60px;right:0;margin-right:5px;top: calc(50% - 71px);position: absolute;z-index: 3000; cursor: pointer;display: block"
-            class="my_text" onclick="next()">
-            <img src="assets/images/highlights/icons/light/next.png" id="nextImageBtn"
-                style="width: 22px;height: 22px;margin-right: 5px;" />
-        </span>
-        <span id="previousBtn"
-            style="padding-top: 60px;padding-bottom: 60px;padding-right: 60px;font-size: 30px;left:0;margin-left:5px;top: calc(50% - 71px);position: absolute;z-index: 3000; cursor: pointer;display: block"
-            class="my_text" onclick="previous()">
-            <img src="assets/images/highlights/icons/light/prev.png" id="prevImageBtn"
-                style="width: 22px;height: 22px;margin-left: 5px;" />
-        </span>
-        <span style="right:0;margin-right:42px;margin-top:10px;position: absolute;z-index: 3000; cursor: pointer;"
-            onclick="shareHighlight()">
-            <img src="assets/images/highlights/icons/dark/share.png" style="width: 22px;height: 22px;"
-                id="shareImageBtn" />
-        </span>
-        <div id="ImageVideoConatainer"></div>
-        <span id="HighlightTitle"
-            style="transition: 3s;opacity:0;font-size: 20px;bottom:70px;position: absolute;z-index: 3000; cursor: pointer;text-shadow: 0 0 3px #000000;left: 0%;right: 0%; text-align: center;color:white;display: block"></span>
-    </div>
+    <!-- Stack -->
+    <section style="background:var(--bg-2)">
+      <div class="wrap">
+        <div class="eyebrow reveal">Stack</div>
+        <h2 class="title reveal">How the stack fits together</h2>
+        <div id="stack" style="margin-top:44px"></div>
+        <div style="margin-top:32px"><a class="btn ghost small" href="skills.html">All skills →</a></div>
+      </div>
+    </section>
 
-
-
-
-    <!-- NAV_BAR -->
-    <nav class=" navbar sticky-top navbar-expand-lg navbar-dark nav_bar_background">
-        <a class="navbar-brand" href="#" onclick="openSearchDialog()">
-            Shree Govind Jee
-        </a>
-
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item active">
-                    <a class="nav-link">
-                        Profile
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" onclick="window.location.href = 'education_certifications.html'"
-                        style="cursor: pointer;">
-                        Education & Certifications
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" onclick="window.location.href = 'work_exp.html'" style="cursor: pointer;">
-                        Work Experience
-                    </a>
-                </li>
-                <li class=" nav-item">
-                    <a class="nav-link" onclick="window.location.href = 'skills.html'" style="cursor: pointer;">
-                        Skills
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="apps" onclick="window.location.href = 'apps.html'" style="cursor: pointer;">
-                        Apps
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" id="github_repo" onclick="window.location.href = 'github_repos.html'"
-                        style="cursor: pointer;">
-                        GitHub Repositories
-                    </a>
-                </li>
-                <li class="nav-item" id="helpLabel"></li>
-            </ul>
-
-            <ul class="nav navbar-nav navbar-right">
-                <li class="nav-item" id="darkModeLabel" style="cursor: pointer;"></li>
-            </ul>
+    <!-- Apps -->
+    <section class="wf">
+      <div class="wrap wf-grid">
+        <div class="wf-text">
+          <div class="eyebrow reveal">Side projects</div>
+          <h2 class="title reveal">Things I built because I wanted to</h2>
+          <p class="wf-sub reveal">Games, tools and experiments across Java, React and Node. Each one started as an itch and shipped.</p>
+          <a class="btn ghost small reveal" href="apps.html">All apps &rarr;</a>
         </div>
-    </nav>
+        <div class="wf-cols" id="apps"></div>
+      </div>
+    </section>
 
+    <!-- Moments -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="eyebrow reveal">Off the clock</div>
+        <h2 class="title reveal">Moments</h2>
+        <div class="carousel reveal" style="margin-top:28px"><div class="moments" id="moments"></div>
+          <button class="car-btn prev" id="m-prev" aria-label="Previous" hidden>‹</button><button class="car-btn next" id="m-next" aria-label="Next">›</button></div>
+      </div>
+    </section>
 
-
-
-
-    <!-- HERO BANNER (replaces carousel) -->
-    <div class="hero-banner">
-        <div style="position:relative;z-index:1;display:flex;align-items:center;height:100%;padding:0 2rem;">
-            <div>
-                <div style="display:inline-block;background:rgba(6,182,212,0.18);border:1px solid rgba(6,182,212,0.4);color:#67E8F9;font-size:12px;font-weight:600;padding:4px 14px;border-radius:100px;margin-bottom:12px;">
-                    ● Open to work
-                </div>
-                <h1 style="color:#fff;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;line-height:1.1;margin:0;">
-                    Shree Govind Jee
-                </h1>
-                <p style="color:rgba(255,255,255,0.72);font-size:15px;margin:8px 0 0;">
-                    Software Engineer · Platform Engineer (Core Platform)
-                </p>
-            </div>
+    <!-- FAQ -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="eyebrow reveal">FAQ</div>
+        <h2 class="title reveal">Questions, answered</h2>
+        <div class="faq reveal">
+          <details open><summary>What do you do at Innovaccer?</summary><p>I'm a Software Development Engineer on the Platform Engineering team, working on data ingestion, Kafka-based pipelines, multi-tenant migration and automated security remediation.</p></details>
+          <details><summary>What's your main stack?</summary><p>Java, Python and Scala for services and data work, Kafka for streaming, Snowflake and Databricks for data, Docker, Kubernetes and Argo CD for delivery, on AWS, Azure and GCP.</p></details>
+          <details><summary>Are you open to new opportunities?</summary><p>I'm open to conversations about platform, data infrastructure and backend roles. The fastest way to reach me is by email.</p></details>
+          <details><summary>Do you build outside of work?</summary><p>Yes. There are 20+ apps on this site, from desktop Java tools to React and MERN projects, and every one has a public repository.</p></details>
+          <details><summary>Where did you study?</summary><p>B.Tech in Computer Science at Delhi Technological University, with a 9.07 CGPA.</p></details>
         </div>
-    </div>
+      </div>
+    </section>
 
-
-
-    <!-- PROFILE -->
-    <div class="about_container">
-        <img src="assets/images/profile/profile_image.jpeg" alt="Shree Govind Jee" width="225px" height="225px"
-            id="profile_image">
-    </div>
-
-
-
-    <div id="below-profile-content" style="margin-top: 0;">
-
-        <!-- STAT CHIPS -->
-        <div class="stat-chips my_fade_in" id="stat-chips-row" style="padding: 0 1rem;">
-            <div class="stat-chip">
-                <div class="stat-chip-num">69</div>
-                <div class="stat-chip-label">GitHub Repos</div>
-            </div>
-            <div class="stat-chip">
-                <div class="stat-chip-num">23</div>
-                <div class="stat-chip-label">Apps Built</div>
-            </div>
-            <div class="stat-chip">
-                <div class="stat-chip-num">20+</div>
-                <div class="stat-chip-label">Technologies</div>
-            </div>
-            <div class="stat-chip">
-                <div class="stat-chip-num">4+</div>
-                <div class="stat-chip-label">Years Coding</div>
-            </div>
+    <!-- CTA -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="cta reveal">
+          <div class="eyebrow" style="color:var(--mint)">Let's talk</div>
+          <h2>Have a platform problem worth solving?</h2>
+          <p>Tell me what's breaking at scale. I'll tell you how I'd approach it.</p>
+          <a class="btn" href="emails.html">Get in touch <span>→</span></a>
+          <div class="socials" id="socials"></div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <!-- ABOUT MYSELF -->
-        <div class="container my_fade_in" style="padding: 1.5rem 2rem; text-align: center;">
-            <p class="bio-text my_text">
-                Software Engineer. I build the systems under the systems — scalable backends, platform infrastructure, and foundations that teams depend on. Passionate about full-stack development, platform engineering, and building software that lasts. Explore my education, work experience, skills, apps, and open-source work below.
-            </p>
-        </div>
+  <div id="site-footer"></div>
 
-        <!-- RESUME BUTTON -->
-        <div class="container my_fade_in" style="margin-top: 16px; text-align: center;">
-            <a href="https://drive.google.com/file/d/1B6eLNA0AFkazQFQHwz8r5rsHZnZD6l2b/view?usp=drive_link" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; background: linear-gradient(135deg, #4F46E5, #7C3AED); color: #fff; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: 0.02em; box-shadow: 0 4px 14px rgba(79,70,229,0.35); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(79,70,229,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow='0 4px 14px rgba(79,70,229,0.35)'">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-                View Resume
-            </a>
-        </div>
+  <div class="lightbox" id="lb">
+    <button class="x" onclick="closeLb()" aria-label="Close">×</button>
+    <button class="p" onclick="stepLb(-1)" aria-label="Previous">‹</button>
+    <div class="stage" id="lb-stage"></div>
+    <button class="n" onclick="stepLb(1)" aria-label="Next">›</button>
+    <div class="cap" id="lb-cap"></div>
+  </div>
 
-        <!-- SOCIAL LINKS -->
-        <div class="container my_fade_in" style="margin-top: 8px; text-align: center;">
-            <img src="assets/images/socials/light/instagram.png" alt="Instagram" class="social_icon" id="insta"
-                onclick="window.location.href = 'https://www.instagram.com/imgovind_jee/'" />
-            <img src="assets/images/socials/light/linkedin.png" alt="LinkedIn" class="social_icon" id="linkedin"
-                onclick="window.location.href = 'https://www.linkedin.com/in/shreegovindjee/'" />
-            <img src="assets/images/socials/light/twitter.png" alt="X / Twitter" class="social_icon" id="twitter"
-                onclick="window.location.href = 'https://x.com/imgovind_jee'" />
-            <img src="assets/images/socials/light/github.png" alt="GitHub" class="social_icon" id="github"
-                onclick="window.location.href = 'https://github.com/imgovindjee'" />
-            <img src="assets/images/socials/light/youtube.png" alt="LeetCode" class="social_icon" id="youtube"
-                onclick="window.location.href = 'https://leetcode.com/u/Shree_Govind_Jee/'" />
-            <img src="assets/images/socials/light/mail.png" alt="Email" class="social_icon" id="mail"
-                onclick="window.location.href = 'emails.html'" />
-            <img src="assets/images/socials/light/facebook.png" alt="Facebook" class="social_icon" id="facebook"
-                onclick="window.location.href = 'https://www.facebook.com/govind.jee.3154/'" />
-            <img src="assets/images/socials/light/snapchat.png" alt="Snapchat" class="social_icon" id="snapchat"
-                onclick="window.location.href = 'https://www.snapchat.com/add/imgovind_jee'" />
-            <img src="assets/images/socials/light/stackoverflow.png" alt="StackOverflow" class="social_icon" id="stackoverflow"
-                onclick="window.location.href = 'https://stackoverflow.com/'" />
-        </div>
+  <script src="script/jsonData/work.js"></script>
+  <script src="script/jsonData/skills.js"></script>
+  <script src="script/jsonData/app.js"></script>
+  <script src="script/jsonData/github_repos.js"></script>
+  <script src="script/jsonData/highlight.js"></script>
+  <script src="script/jsonData/socialID.js"></script>
+  <script src="script/happy.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const $ = id => document.getElementById(id);
+      const current = work[0];
+      $("n-apps").textContent = apps.length;
+      $("n-repos").textContent = repos.length;
 
-        <!-- HIGHLIGHTS -->
-        <div class="container" style="margin-top: 1.5rem;">
-            <div class="my_fade_in"
-                style="overflow-x: auto; text-align: center; padding-bottom: 5px;"
-                id="highlightContainer">
-                <table id="StoryTable" style="display: inline-table;"></table>
-            </div>
-        </div>
+      /* Chat */
+      const topics = [
+        ["Connectors", 0], ["Data pipelines", 1], ["Data quality", 2], ["Multi-tenancy", 3], ["Streaming", 4], ["Security automation", 5]
+      ];
+      const chat = $("chat");
+      const AV = '<img class="avatar" src="assets/images/profile/profile_image.jpeg" alt="">';
+      const down = () => { chat.scrollTop = chat.scrollHeight; };
+      const say = (lines, first) => {
+        const d = document.createElement("div"); d.className = "msg";
+        d.innerHTML = AV + `<div class="bubble">${first ? "<small>Govind</small>" : ""}${lines.map(l => `<p>${esc(l)}</p>`).join("")}</div>`;
+        chat.appendChild(d); down(); return d;
+      };
+      const me = txt => { const d = document.createElement("div"); d.className = "msg me"; d.innerHTML = `<div class="bubble">${esc(txt)}</div>`; chat.appendChild(d); down(); };
+      const pick = () => {
+        chat.querySelectorAll(".pick").forEach(p => p.remove());
+        const w = document.createElement("div"); w.className = "pick";
+        w.innerHTML = `<button type="button" class="pick-btn" aria-expanded="false"><span>Select a topic…</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="pick-list" hidden>${topics.map(([t, i]) => `<li><button type="button" data-i="${i}">${esc(t)}</button></li>`).join("")}</ul>`;
+        const btn = w.querySelector(".pick-btn"), list = w.querySelector(".pick-list");
+        btn.onclick = () => { const o = list.hidden; list.hidden = !o; w.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); down(); };
+        list.querySelectorAll("button").forEach(b => b.onclick = () => {
+          const i = +b.dataset.i; w.remove(); me(topics.find(t => t[1] === i)[0]);
+          const typing = say([""]); typing.querySelector(".bubble").innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+          setTimeout(() => { typing.remove(); const p = current.projects[i]; say([p.client + ": " + p.projectRoleDesc]); setTimeout(() => { say(["Want to look at something else?"]); pick(); }, 500); }, 800);
+        });
+        chat.appendChild(w); down();
+      };
+      say(["Hi! Govind here from the Platform Engineering team 👋"], true);
+      setTimeout(() => { say(["What kind of problem are you trying to solve?"]); pick(); }, 500);
 
-        <!-- SECTION TILES (replacing GIFs) -->
-        <div style="margin-top: 2rem; margin-bottom: 2rem;">
-            <div class="section-tiles-grid my_fade_in">
-                <a class="section-tile tile-edu" onclick="window.location.href='education_certifications.html'">
-                    <span class="section-tile-icon">🎓</span>
-                    <span class="section-tile-label">Education</span>
-                    <span class="section-tile-sub">B.Tech CSE</span>
-                </a>
-                <a class="section-tile tile-work" onclick="window.location.href='work_exp.html'">
-                    <span class="section-tile-icon">💼</span>
-                    <span class="section-tile-label">Work Experience</span>
-                    <span class="section-tile-sub">Innovaccer</span>
-                </a>
-                <a class="section-tile tile-skills" onclick="window.location.href='skills.html'">
-                    <span class="section-tile-icon">⚡</span>
-                    <span class="section-tile-label">Skills</span>
-                    <span class="section-tile-sub">20+ technologies</span>
-                </a>
-                <a class="section-tile tile-apps" onclick="window.location.href='apps.html'">
-                    <span class="section-tile-icon">📱</span>
-                    <span class="section-tile-label">Apps</span>
-                    <span class="section-tile-sub">23 apps built</span>
-                </a>
-                <a class="section-tile tile-github" onclick="window.location.href='github_repos.html'">
-                    <span class="section-tile-icon">🐙</span>
-                    <span class="section-tile-label">GitHub Repos</span>
-                    <span class="section-tile-sub">69 repositories</span>
-                </a>
-                <a class="section-tile tile-fb" onclick="window.location.href='feedback.html'">
-                    <span class="section-tile-icon">💬</span>
-                    <span class="section-tile-label">Feedback</span>
-                    <span class="section-tile-sub">Share thoughts</span>
-                </a>
-            </div>
-        </div>
+      /* Social links, from socialID.js */
+      const order = ["Linkedin", "GitHub", "LeetCode", "Twitter", "Instagram", "Facebook", "Snapchat", "Stack Overflow", "Mail"];
+      const label = { Twitter: "X", Linkedin: "LinkedIn", Mail: "Email" };
+      $("socials").innerHTML = order.map(n => socialAndIds.find(x => x.idName === n)).filter(Boolean).map(x => {
+        const ext = /^https?:/.test(x.platformUrl);
+        return `<a href="${x.platformUrl}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(label[x.idName] || x.idName)}</a>`;
+      }).join("");
 
-        <!-- FOOTER -->
-        <div class="portfolio-footer my_text">
-            <span>© SHREE GOVIND JEE</span> &nbsp;·&nbsp;
-            <span style="background:none;-webkit-text-fill-color:inherit;color:inherit;" id="loc"></span>
-        </div>
-    </div>
+      /* Ticker */
+      const items = [
+        ["Ingestion", "Cut 1M-file ingestion to under 35 minutes", "Data Ingestion Pipeline"],
+        ["Scale", "Pipeline running 50M+ files in production", "Data Ingestion Pipeline"],
+        ["Streaming", "Resolved Kafka broker limits with dynamic topic config", "Snowflake → Databricks → Elasticsearch"],
+        ["Reliability", "Retry + DLQ strategy for zero message loss", "Kafka Pipeline"],
+        ["Cost", "Avro serialization to shrink payload overhead", "Kafka Pipeline"],
+        ["Architecture", "Single-tenant to multi-tenant with Compute and Data planes", "Microservices Migration"],
+        ["Security", "SLA-based vulnerability fixes, automated by agents", "Python, Scala, Java, Node.js repos"],
+        ["Lifecycle", "Archiving for post-ingestion data management", "Data Ingestion Pipeline"],
+        ["Connectors", "Webhook and Airbyte-based DB connectors into our cloud", "Connectors [Data Sharing Services]"],
+        ["Observability", "Tracks data drop and quality drop from raw files to L2", "DataStream Platform"],
+        ["Root cause", "Suggests the likely issue with ~70-80% accuracy", "DataStream Platform"],
+      ];
+      const tick = items.map(([t, p, s]) => `<div class="tick"><em>${t}</em><p>${esc(p)}</p><small>${esc(s)}</small></div>`).join("");
+      $("ticker").innerHTML = tick + tick;
 
-    <div id="notificaionArea"></div>
+      /* How I work: scroll-driven */
+      const steps = [
+        { t: "Connect every source", tab: "Connectors", b: ["Webhook connector lands JSON, TXT and CSV as Parquet on a custom cloud path", "Airbyte-based connectors for Oracle, MSSQL, Snowflake and Postgres"],
+          title: "Connectors · Data Sharing Services", who: "Connectors [Data Sharing Services]", msg: "A client's data lives in their own system. How does it reach ours?",
+          card: "Ways in, from client system to cloud",
+          flow: [["Client system"], ["→"], ["Connector"], ["→"], ["AWS · Azure · GCP"]],
+          rows: [["Webhook", "JSON, TXT or CSV sent as Parquet", "Custom path"], ["DB connectors", "Oracle, MSSQL, Snowflake, Postgres", "Airbyte"], ["Snowflake share", "Snowflake to Snowflake transfer", "Shared"]], tog: "Lands on our cloud", btn: "View connectors" },
+        { t: "Find the real bottleneck", tab: "Ingestion", b: ["Measure end to end before touching code", "Most slowdowns live in the execution flow, not the hardware"],
+          title: "Pipeline run · Ingestion", who: "Data Ingestion Pipeline", msg: "Production volume is climbing. Where is the time actually going?",
+          card: "Execution flow, after optimisation", rows: [["Throughput", "1M files in under 35 min", "End to end"], ["Scale", "50M+ files in production", "Production"], ["Lifecycle", "Archived after ingestion", "Built in"]], tog: "Edge cases handled", btn: "View run" },
+        { t: "Trace the data", tab: "DataStream", b: ["Follow raw files through mapping, L1 and L2", "Surface data drop and quality drop at every stage"],
+          title: "DataStream · File trace", who: "DataStream Platform", msg: "Counts at L2 don't match what the client sent. Which file broke?",
+          card: "Raw files to L2, with where it dropped",
+          flow: [["Raw files"], ["→"], ["Mapped"], ["→"], ["L1 DB", "warn"], ["→"], ["Quality rules"], ["→"], ["L2 DB", "bad"]],
+          rows: [["Data drop", "Rows lost between files and L1", "L1"], ["Quality drop", "Rows rejected by custom + standard rules", "L1 → L2"], ["Likely issue", "Suggested cause for the problem file", "~70–80% match"]], tog: "Standard + custom rules", btn: "Open file" },
+        { t: "Isolate by tenant", tab: "Architecture", b: ["Split compute from data", "Tenants scale, fail and cost independently"],
+          title: "Platform · Multi-tenant model", who: "Microservices Migration", msg: "One tenant's load shouldn't slow everyone else down.",
+          card: "Single-tenant to multi-tenant",
+          flow: [["Compute Plane"], ["↔"], ["Data Plane"]],
+          rows: [["Isolation", "Per tenant, by design", "Data Plane"], ["Resources", "Better utilisation", "Compute Plane"], ["Cost", "Lower infrastructure cost", "Efficient"]], tog: "Tenant isolation on", btn: "View model" },
+        { t: "Design for failure", tab: "Reliability", b: ["Retry and dead-letter paths on every queue", "Limits configured, not discovered in production"],
+          title: "Kafka · Snowflake → Databricks → Elasticsearch", who: "Kafka Pipeline", msg: "A broker limit was hit during a spike. Did anything get lost?",
+          card: "How the pipeline absorbed it", rows: [["Broker limits", "Dynamic topic configuration", "Configured"], ["Payload", "Avro serialization", "Compact"], ["Overflow", "Excess routed to AWS", "Zero loss"], ["Failures", "Retry, then DLQ", "Covered"]], tog: "Zero message loss", btn: "View DLQ" },
+        { t: "Automate the toil", tab: "Automation", b: ["Agents read repo context and cross-dependencies", "Upgrades that don't break downstream"],
+          title: "Remediation · SLA-based", who: "Vulnerability Remediation", msg: "A vulnerable dependency is due within SLA across four stacks.",
+          card: "Agent plan, from repo context", rows: [["Scan", "Python, Scala, Java, Node.js repos", "Covered"], ["Analyze", "Cross-dependency relationships", "Claude"], ["Upgrade", "Context-aware version bump", "UV + Scala CLI"]], tog: "Review before merge", btn: "View plan" },
+      ];
+      $("steps").innerHTML = steps.map((s, i) => `<li class="hs-step ${i === 0 ? "on" : ""}"><h3><span>${i + 1}</span>${esc(s.t)}</h3><ul class="hs-pts">${s.b.map(x => `<li>${esc(x)}</li>`).join("")}</ul></li>`).join("");
+      $("scrs").innerHTML = steps.map((s, i) => `<div class="scr ${i === 0 ? "on" : ""}">
+        <div class="w-msg a" style="--d:0"><b>${esc(s.who)}</b><p>${esc(s.msg)}</p></div>
+        <div class="w-card a" style="--d:1"><small>${esc(s.card)}</small>
+          ${s.flow ? `<div class="w-flow">${s.flow.map(f => f[0] === "→" || f[0] === "↔" ? `<b>${f[0]}</b>` : `<span class="${f[1] || ""}">${f[0]}</span>`).join("")}</div>` : ""}
+          ${s.rows.map((r, n) => `<div class="w-row a" style="--d:${n + 2}"><span>${esc(r[0])}</span><span>${esc(r[1])}</span><em>${esc(r[2])}</em></div>`).join("")}
+          <div class="w-foot a" style="--d:6"><span class="w-tog"><i></i>${esc(s.tog)}</span><span class="w-btn">${esc(s.btn)}</span></div></div></div>`).join("");
+      $("prog").innerHTML = steps.map((s, i) => `<button class="${i === 0 ? "on" : ""}" data-i="${i}"><em><b style="--p:0"></b></em><span>${esc(s.tab)}</span></button>`).join("");
+      $("shot-title").textContent = steps[0].title;
+      const stepEls = [...document.querySelectorAll(".hs-step")], segs = [...document.querySelectorAll("#prog button")], scrs = [...document.querySelectorAll(".scr")], how = $("how"), stick = $("stick");
+      segs.forEach(b => b.onclick = () => stepEls[+b.dataset.i].scrollIntoView({ block: "center", behavior: "smooth" }));
+      let act = 0, ticking = false;
+      const update = () => {
+        ticking = false;
+        const H = window.innerHeight, probe = H * 0.55;
+        let a = 0; stepEls.forEach((el, i) => { if (el.getBoundingClientRect().top <= probe) a = i; });
+        stepEls.forEach((el, i) => {
+          const r = el.getBoundingClientRect();
+          const p = i < a ? 1 : i > a ? 0 : Math.min(1, Math.max(0, (probe - r.top) / r.height));
+          segs[i].querySelector("b").style.setProperty("--p", p.toFixed(3));
+          el.classList.toggle("on", i === a); segs[i].classList.toggle("on", i === a); scrs[i].classList.toggle("on", i === a);
+        });
+        if (a !== act) { act = a; $("shot-title").textContent = steps[a].title; }
+        const e = Math.min(1, Math.max(0, (H - how.getBoundingClientRect().top) / (H * 0.7)));
+        stick.style.setProperty("--k", (0.86 + 0.14 * e).toFixed(3));
+      };
+      window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener("resize", update); update();
 
+      /* Work cards */
+      $("work-cards").innerHTML = current.projects.map(p => `<article class="card work-card reveal"><span class="pill">${fmtDate(p.projectJoiningDate)} – ${fmtDate(p.projectEndDate)}</span><h3>${esc(p.client)}</h3><p>${esc(p.projectRoleDesc)}</p></article>`).join("");
+
+      /* Stack */
+      /* Stack: visual pipeline */
+      const flow = [
+        ["Ingest", "Client systems in", ["Webhook", "Oracle", "MSSQL", "Snowflake", "Postgres"]],
+        ["Stream", "Move it reliably", ["Apache Kafka", "RabbitMQ"]],
+        ["Process", "Shape and refine", ["Apache Spark", "Databricks", "Snowflake", "Avro"]],
+        ["Store", "Land it in the cloud", ["PostgreSQL", "MySQL", "MongoDB", "AWS (S3)", "Azure (ADLS)", "GCP"]],
+        ["Serve", "Put it to use", ["Elasticsearch", "React.js", "Node.js", "Express.js", "HTML5", "CSS3", "Tailwind CSS"]],
+      ];
+      const run = ["Docker", "Kubernetes", "K9s", "Helm", "Argo CD", "Auto-Scaling", "Service Deployment", "Git", "GitHub"];
+      const langs = ["Java", "Python", "Scala", "Go"];
+      const also = ["C", "C++", "JavaScript", "JavaFX", "Servlets", "JEE (Jakarta EE)", "Swing", "SCSS", "Bootstrap"];
+      $("stack").innerHTML = `<div class="fl">${flow.map((n, i) => `<div class="fnode reveal" style="--i:${i}">
+          <div class="fhead"><span class="fnum">${i + 1}</span>${i < flow.length - 1 ? '<span class="rail"><i></i></span>' : ""}</div>
+          <div class="card fcard"><h3>${n[0]}</h3><small>${n[1]}</small><div class="tags">${n[2].map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div></div>`).join("")}</div>
+        <div class="flang reveal"><div><b>Written in</b><small>The languages I build with every day</small></div><div class="lpills">${langs.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
+        <div class="fbase reveal"><div><b>Runs on</b><small>Delivery, scaling and the foundation under every stage</small></div><div class="tags">${run.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>
+        <p class="falso reveal"><b>Also fluent in</b>${also.map(t => `<span>${esc(t)}</span>`).join("")}</p>`;
+
+      /* Apps */
+      $("apps").innerHTML = [0, 1, 2].map(c => { const items = apps.filter((_, i) => i % 3 === c); const one = items.map(a => `<article class="wf-card"><div class="wf-img"><img loading="lazy" src="assets/images/apps/${a.media}" alt="${esc(a.appName)}"></div><div class="wf-meta"><span class="wf-kind">${esc(a.project_type)}</span><h3>${esc(a.appName)}</h3><p>${esc(a.tech)}</p><div class="wf-links"><a class="link" href="${a.app_url}" target="_blank" rel="noopener">GitHub</a><a class="link" href="pages/${a.redirect_url}">Details</a></div></div></article>`).join(""); return `<div class="wf-col ${c === 1 ? "down" : "up"}"><div class="wf-track" style="--d:${items.length * 7}s">${one}${one}</div></div>`; }).join("");
+
+      /* Moments */
+      const keys = Object.keys(highlights);
+      $("moments").innerHTML = keys.map(k => { const h = highlights[k], loc = h.location && h.location.locationText ? h.location.locationText : ""; return `<button class="moment" data-k="${esc(k)}"><img loading="lazy" src="assets/images/highlights/highlightscover/${h.highlightCoverImage}" alt=""><span class="count">${h.stories.length}</span><span class="info"><b>${esc(h.highlightName)}</b>${loc && loc !== h.highlightName ? `<small>${esc(loc)}</small>` : ""}</span></button>`; }).join("");
+      $("moments").querySelectorAll(".moment").forEach(b => b.onclick = () => openLb(b.dataset.k));
+      const sc = $("moments"), pv = $("m-prev"), nx = $("m-next");
+      const upd = () => { pv.hidden = sc.scrollLeft < 8; const end = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 8; nx.hidden = end; sc.classList.toggle("at-end", end); };
+      const by = d => sc.scrollBy({ left: d * (sc.querySelector(".moment").offsetWidth + 20) * 2, behavior: "smooth" });
+      pv.onclick = () => by(-1); nx.onclick = () => by(1);
+      sc.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+      /* Moments: auto-advance, paused while you interact */
+      let hold = 0, inView = false, over = false;
+      const oneCard = () => sc.querySelector(".moment").offsetWidth + 20;
+      const nudge = () => { hold = Date.now() + 6000; };
+      pv.addEventListener("click", nudge); nx.addEventListener("click", nudge);
+      sc.addEventListener("touchstart", nudge, { passive: true }); sc.addEventListener("wheel", nudge, { passive: true });
+      sc.parentElement.addEventListener("mouseenter", () => { over = true; }); sc.parentElement.addEventListener("mouseleave", () => { over = false; });
+      new IntersectionObserver(es => { inView = es[0].isIntersecting; }, { threshold: .3 }).observe(sc);
+      setInterval(() => {
+        if (!inView || over || document.hidden || Date.now() < hold || $("lb").classList.contains("open")) return;
+        const end = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 8;
+        if (end) sc.scrollTo({ left: 0, behavior: "smooth" }); else sc.scrollBy({ left: oneCard(), behavior: "smooth" });
+      }, 2000);
+
+    });
+
+    /* Lightbox */
+    let lbKey = null, lbIdx = 0;
+    function openLb(k) { lbKey = k; lbIdx = 0; drawLb(); document.getElementById("lb").classList.add("open"); }
+    function closeLb() { document.getElementById("lb").classList.remove("open"); document.getElementById("lb-stage").innerHTML = ""; }
+    function stepLb(d) { const n = highlights[lbKey].stories.length; lbIdx = (lbIdx + d + n) % n; drawLb(); }
+    function drawLb() {
+      const h = highlights[lbKey], s = h.stories[lbIdx], src = "assets/images/highlights/stories/" + s.src;
+      document.getElementById("lb-stage").innerHTML = s.type === "img" ? `<img src="${src}" alt="">` : `<video src="${src}" autoplay controls playsinline></video>`;
+      document.getElementById("lb-cap").textContent = `${h.highlightName} · ${lbIdx + 1}/${h.stories.length}` + (h.location && h.location.locationText ? " · " + h.location.locationText : "");
+    }
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("lb").classList.contains("open")) return;
+      if (e.key === "Escape") closeLb(); if (e.key === "ArrowRight") stepLb(1); if (e.key === "ArrowLeft") stepLb(-1);
+    });
+  </script>
 </body>
-
 </html>
